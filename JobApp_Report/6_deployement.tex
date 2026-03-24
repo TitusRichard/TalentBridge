@@ -12,6 +12,15 @@ System deployment marks the final transition from a development environment to a
 \section{Database Deployment}
 The database layer was deployed using MongoDB Atlas, a fully-managed cloud database service. This abstraction removed the overhead of managing local database instances, offering built-in security, automated backups, and scalable cluster configurations. A secure connection string was integrated into the backend's environment variables to facilitate communication.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{database_deployment.png}
+    \caption{Database Deployment Overview}
+    \label{fig:database_deployment}
+\end{figure}
+The screenshot above captures the live deployment state of the database layer in the cloud environment. It displays the operational metrics and active connections for the hosted MongoDB cluster, confirming that the backend API can reliably interface with the database during production runtime.
+
+
 \section{Backend Deployment}
 The Node.js and Express.js backend was deployed onto a robust cloud hosting platform (such as Render, Heroku, or AWS EC2). The deployment process included:
 \begin{itemize}
@@ -25,5 +34,15 @@ The React.js frontend, bundled using Vite, was deployed to a high-performance co
     \item Running the build script (\texttt{npm run build}) to generate optimized, static HTML, CSS, and JS files.
     \item Configuring environment variables to guarantee Axios requests point to the production API URL rather than the local development server.
 \end{itemize}
+
+\section{Version Control and Source Code Management}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{github_push.png}
+    \caption{Project Pushed to GitHub Repository}
+    \label{fig:github_push}
+\end{figure}
+The entire source code of the Job Application Portal, including the React frontend and Node.js backend, is maintained using Git version control. The centralized repository is hosted on GitHub, ensuring secure code backup, structured commit history tracking, and providing a foundational step towards enabling automated Continuous Integration and Continuous Deployment (CI/CD) workflows.
+
 
 Upon successful deployment of both layers, end-to-end functionality was verified in the production environment to ensure routing, asset loading, and API integrations operated smoothly under real-world network conditions.
