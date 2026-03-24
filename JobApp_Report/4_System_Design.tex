@@ -1,0 +1,236 @@
+\chapter{SYSTEM DESIGN}
+
+ \section{Use Case Model}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth,height=0.6\textwidth]{use_case_diagram.png}
+    \caption{Use Case Diagram - Job Application Portal}
+    \label{fig:Use_case}
+\end{figure}
+The Use Case Diagram illustrates the interactions between the three primary actors—Admin, Recruiter, and User—and the system. The User interacts with the platform to register, build a profile, search for jobs, and submit applications. The Recruiter interacts to post jobs, manage company profiles, and review incoming candidate applications. The Admin maintains oversight, interacting with system management modules to govern user accounts and content.
+
+ \section{Activity Diagram}
+ \subsection{Job Application Flow}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth,height=0.8\textwidth]{flowchart_diagram.png}
+    \caption{Flowchart - Job Application Process}
+    \label{fig:flowchart_process}
+\end{figure}
+This Activity Diagram maps out the workflow of a user applying for a job. It begins with the user logging into the platform. Once authenticated, the user navigates to the job listing page. They can search or filter for specific roles. Upon selecting a job, they view the details and click 'Apply'. The system verifies if the user has completed their profile and uploaded a resume. If successful, the application is stored, and the system notifies the respective recruiter.
+
+\subsection{Job Posting Flow (Recruiter)}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{flowchart_diagram.png}
+    \caption{Activity Diagram - Posting a Job}
+    \label{fig:Activity_post}
+\end{figure}
+This Activity Diagram details the recruiter's process. The recruiter logs in and navigates to their dashboard to manage jobs. They select 'Create New Job', filling in required fields (title, description, salary, location). The system validates the input data before persisting it to the database. Once saved, the new job becomes immediately visible to all active users on the platform.
+
+\section{Sequence Diagram}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth,height=0.6\textwidth]{sequence_diagram.png}
+    \caption{Sequence Diagram - Job Application Process}
+    \label{fig:sequence_diagram}
+\end{figure}
+This Sequence Diagram illustrates the temporal interactions between the Job Seeker, Web Interface, Job Application System, Database, and Recruiter. It showcases the steps from user authentication and job search to the final submission of the application and recruiter notification.
+
+\section{Class Diagram}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{class_diagram.png}
+    \caption{Class Diagram - System Entities and Relationships}
+    \label{fig:class_diagram}
+\end{figure}
+The Class Diagram represents the static structure of the Job Application Portal, highlighting the core entities such as User, Recruiter, JobSeeker, Job, and Application, along with their attributes and methods. It defines the hierarchical relationships and associations within the platform.
+
+ \section{Project Design}
+ Designing the Job Application Portal focuses on creating seamless data exchanges between the MERN stack components, offering users an intuitive and engaging interface. Good web design emphasizes responsiveness, accessibility, and speed, ensuring a balanced and efficient experience for job seekers and employers alike.\\\\
+ In this application, the design abstracts complex database interactions into simple UI actions. By isolating state management with Redux and employing RESTful API conventions in the Express backend, the project architecture remains decoupled and modular.
+
+ \subsection{UI Design}
+\textbf{The User Interface (UI) is structured using React components and styled via Tailwind CSS, offering a clean, modern aesthetic.}
+
+\begin{figure}[H]
+    \centering
+    % USER ACTION REQUIRED: Replace the images below with screenshots of your actual application
+    \includegraphics[width=0.8\textwidth]{dashboard_overview.png}
+    \caption{Dashboard Overview}
+    \label{fig:UI_1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    % USER ACTION REQUIRED: Replace the images below with screenshots of your actual application
+    \includegraphics[width=0.8\textwidth]{job_listings.png}
+    \caption{Job Listing Page}
+    \label{fig:UI_2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{user_management.png}
+    \caption{User Management Interface}
+    \label{fig:UI_user_management}
+\end{figure}
+This interface provides administrators with comprehensive control over all registered users on the platform. It allows the admin to view user roles, edit profile attributes, and manage account statuses ensuring security and proper maintenance of user data.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{analytics.png}
+    \caption{Analytics Dashboard}
+    \label{fig:UI_analytics}
+\end{figure}
+The Analytics Dashboard provides visual insights into platform activity. It aggregates data such as application submission rates, job posting statistics, and user engagement metrics, allowing stakeholders to make informed, data-driven decisions.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{application_tracker.png}
+    \caption{Application Tracker}
+    \label{fig:UI_application_tracker}
+\end{figure}
+The Application Tracker enables job seekers to monitor the status of their submitted applications in real-time. Similarly, recruiters utilize this tracker to move candidates through various phases of the hiring pipeline, from Pending to Shortlisted or Rejected.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{companies.png}
+    \caption{Companies Directory}
+    \label{fig:UI_companies}
+\end{figure}
+The Companies Directory lists the profiles of various recruiters and organizations partnered with the platform. This module allows users to browse top employers, view company details, and explore active job postings associated with specific organizations.
+
+
+
+\subsection{Database Schema Design}
+The database employs MongoDB collections designed using Mongoose schemas. The key collections include Users, Jobs, and Applications.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{mongo_compass.png}
+    \caption{MongoDB Compass - Database Collections Overview}
+    \label{fig:mongo_compass}
+\end{figure}
+The above figure illustrates the MongoDB Compass interface actively connected to the project's database. It provides a visual representation of how the JSON documents are structured and stored within the database collections during runtime, serving as a practical tool for monitoring data persistence and schema validation.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{3cm}|p{11.5cm}|}
+        \hline
+        \textbf{Collection Name} & \textbf{Description and Key Fields} \\
+        \hline
+        \textbf{Users} & Stores authentication details, roles (Admin/Recruiter/User), profile information, and resume URLs. \\
+        \hline
+        \textbf{Jobs} & Stores job metadata including title, description, required skills, base salary, location, and a reference to the Recruiter who posted the job. \\
+        \hline
+        \textbf{Applications} & Serves as an association between a User and a Job, storing the application status (Pending, Accepted, Rejected), timestamp, and a direct link to the candidate's resume submitted at that specific time. \\
+        \hline
+    \end{tabular}
+    \caption{Database Collections in the Application}
+    \label{tab:db_collections}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{3cm}|p{4cm}|p{7.5cm}|}
+        \hline
+        \textbf{Field Name} & \textbf{Data Type} & \textbf{Description} \\
+        \hline
+        name & String & Full name of the user. \\
+        \hline
+        email & String & Unique email address used for login. \\
+        \hline
+        password & String & Hashed password for authentication. \\
+        \hline
+        role & String & Role of the user (jobseeker, recruiter, admin). \\
+        \hline
+        profileImage & String & URL of the user's profile picture. \\
+        \hline
+        phone & String & Contact phone number. \\
+        \hline
+        address & String & Residential or company address. \\
+        \hline
+        skills & Array of Strings & List of technical skills. \\
+        \hline
+        education & Array of Objects & Educational background details. \\
+        \hline
+        experience & Array of Objects & Professional work experience. \\
+        \hline
+        resumeURL & String & Link to the uploaded resume document. \\
+        \hline
+    \end{tabular}
+    \caption{Data Dictionary: Users Collection}
+    \label{tab:users_collection}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{3cm}|p{4cm}|p{7.5cm}|}
+        \hline
+        \textbf{Field Name} & \textbf{Data Type} & \textbf{Description} \\
+        \hline
+        title & String & Job title or position name. \\
+        \hline
+        description & String & Detailed job description. \\
+        \hline
+        company & String & Name of the hiring company. \\
+        \hline
+        location & String & Job location. \\
+        \hline
+        salary & String & Offered salary or range. \\
+        \hline
+        jobType & String & Type of job (e.g., Full-time, Internship). \\
+        \hline
+        experienceLevel & String & Required experience level. \\
+        \hline
+        skills & Array of Strings & Required skills for the role. \\
+        \hline
+        recruiter & ObjectId (Ref: User) & Reference to the recruiter who posted it. \\
+        \hline
+        applicants & Array of ObjectIds & References to users who applied. \\
+        \hline
+        status & String & Status of the job posting (Open, Closed). \\
+        \hline
+    \end{tabular}
+    \caption{Data Dictionary: Jobs Collection}
+    \label{tab:jobs_collection}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{3cm}|p{4cm}|p{7.5cm}|}
+        \hline
+        \textbf{Field Name} & \textbf{Data Type} & \textbf{Description} \\
+        \hline
+        job & ObjectId (Ref: Job) & Reference to the applied Job. \\
+        \hline
+        applicant & ObjectId (Ref: User) & Reference to the applying User. \\
+        \hline
+        resume & String & URL of the submitted resume. \\
+        \hline
+        coverLetter & String & Applicant's cover letter text. \\
+        \hline
+        status & String & Application status (Pending, Accepted, Rejected). \\
+        \hline
+        appliedAt & Date & Timestamp of application submission. \\
+        \hline
+    \end{tabular}
+    \caption{Data Dictionary: Applications Collection}
+    \label{tab:applications_collection}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{er_diagram.png}
+    \caption{Entity-Relationship (ER) Diagram}
+    \label{fig:er_diagram}
+\end{figure}
+The Entity-Relationship Diagram maps out the data architecture of the MongoDB database, establishing the logical relationships between the Users, Jobs, and Applications collections.
+
+\subsection{API Design}
+The platform utilizes a robust REST API designed to facilitate fast client-server communication using Axios on the frontend. Standard CRUD (Create, Read, Update, Delete) operations are securely handled through endpoints protected by JWT validation middleware. For example, endpoints like \texttt{/api/jobs} manage job retrieval and posting, while \texttt{/api/auth} handles user login, registration, and token generation.

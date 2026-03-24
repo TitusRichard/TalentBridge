@@ -1,0 +1,63 @@
+\chapter{SYSTEM TESTING}
+
+System testing is a critical phase in the development lifecycle that ensures the application meets technical specifications, business requirements, and operational feasibility. For the Job Application Portal, a comprehensive testing strategy was implemented to guarantee robustness, security, and a seamless user experience across the entire MERN stack.
+
+\section{Testing Methods}
+
+\subsection{Unit Testing}
+Unit testing involves testing individual components or functions in isolation to ensure they perform according to their design. 
+\begin{itemize}
+    \item \textbf{Backend:} Specific Express route handlers and Mongoose database model validations were tested. For example, testing the password hashing function during user registration to ensure the output is an encrypted string and not plain text.
+    \item \textbf{Frontend:} React components, particularly form validation logic in the login and job application components, were tested to ensure edge cases (such as blank fields or improperly formatted email addresses) properly trigger error states without crashing the application.
+\end{itemize}
+
+\subsection{Integration Testing}
+Integration testing verifies that different modules or services interact with each other correctly.
+\begin{itemize}
+    \item \textbf{API Validation:} Postman was utilized extensively to test API endpoints. By sending structured HTTP requests (GET, POST, PUT, DELETE), the interaction between the Express routes, corresponding controller logic, and the MongoDB database was validated. This ensured correct JSON data serialization and HTTP status codes (e.g., 200 OK, 401 Unauthorized, 404 Not Found).
+    \item \textbf{Redux State Changes:} On the frontend, integration tests verified that Axios responses correctly updated the global Redux store, triggering appropriate UI updates across distinct React components.
+\end{itemize}
+
+\subsection{System Testing}
+System testing evaluates the completely integrated application to ensure compliance with the overall project requirements.
+\begin{itemize}
+    \item The full workflow—from User registration, to Recruiter job posting, followed by the User applying for that job and the Recruiter updating the application status—was executed manually. This end-to-end testing ensured that all interconnected components (database, backend API, frontend UI, Redux state) synchronized flawlessly.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{1cm}|p{5cm}|p{5cm}|p{2cm}|}
+        \hline
+        \textbf{TC ID} & \textbf{Test Scenario} & \textbf{Expected Outcome} & \textbf{Status} \\
+        \hline
+        TC01 & User Registration with valid data & User profile is created in DB and auth token is issued. & Pass \\
+        \hline
+        TC02 & Recruiter creating a job post & Job is successfully saved and immediately visible to Users. & Pass \\
+        \hline
+        TC03 & User applying without a resume & Application submission is blocked with an error prompt. & Pass \\
+        \hline
+        TC04 & Role-Based Access Control (RBAC) & A regular User cannot access the Admin dashboard or Recruiter tools. & Pass \\
+        \hline
+    \end{tabular}
+    \caption{Sample System Test Cases}
+    \label{tab:test_cases}
+\end{table}
+
+\subsection{Security and Authentication Testing}
+Given the sensitive nature of user profiles and resumes, robust security testing was paramount.
+\begin{itemize}
+    \item \textbf{JWT Authentication:} Verified that restricted routes (e.g., submitting an application) throw a 401 Unauthorized error if executed without a valid JSON Web Token.
+    \item \textbf{Role-Based Access Control (RBAC):} Tested that a user logged in with a 'User' role could not access or manipulate 'Admin' or 'Recruiter' endpoints, preventing unauthorized privilege escalation.
+\end{itemize}
+
+\section{Testing Execution and Results}
+ \begin{figure}[H]
+    \centering
+    % USER ACTION REQUIRED: Replace the image below with a screenshot of Postman or terminal test results
+    \includegraphics[width=0.8\textwidth]{python_compiler_sucess.png}
+    \caption{Testing the Authentication API using Postman}
+    \label{fig:postman_testing}
+\end{figure}
+
+The testing phases successfully identified and rectified initial routing bugs and state inconsistencies. Following iterative debugging, the system demonstrated high resilience, handling concurrent user requests effectively, and executing secure authentication flows flawlessly. Consequently, the Job Application Portal was validated as stable and ready for deployment.

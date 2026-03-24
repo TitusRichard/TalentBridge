@@ -1,0 +1,35 @@
+erDiagram
+    USERS {
+        ObjectId _id PK
+        string name
+        string email
+        string password
+        string role "Admin, Recruiter, JobSeeker"
+        string resumeUrl
+        string companyName
+        datetime createdAt
+    }
+
+    JOBS {
+        ObjectId _id PK
+        string title
+        string description
+        string location
+        string salary
+        array requiredSkills
+        ObjectId recruiterId FK
+        datetime postedAt
+    }
+
+    APPLICATIONS {
+        ObjectId _id PK
+        ObjectId jobId FK
+        ObjectId userId FK
+        string status "Pending, Accepted, Rejected"
+        string resumeSnapshot
+        datetime appliedAt
+    }
+
+    USERS ||--o{ JOBS : "posts (if Recruiter)"
+    USERS ||--o{ APPLICATIONS : "submits (if JobSeeker)"
+    JOBS ||--o{ APPLICATIONS : "receives"

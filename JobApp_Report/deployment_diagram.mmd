@@ -1,0 +1,34 @@
+flowchart TD
+    subgraph Client ["Client Tier"]
+        UI["Web Browser (React SPA)"]
+    end
+
+    subgraph CDN ["Content Delivery Network"]
+        Vercel["Vercel Edge Network\n(Frontend Hosting)"]
+    end
+
+    subgraph Server ["Server Tier (Node.js/Express)"]
+        API["REST API Server"]
+        Auth["Authentication Service (JWT)"]
+        Uploads["Multer File Upload Middleware"]
+    end
+
+    subgraph CloudHosting ["Cloud Hosting (e.g. Render/Heroku)"]
+        BackendEnv["Node.js Runtime Environment"]
+    end
+
+    subgraph DB ["Database Tier"]
+        MongoDB["MongoDB Atlas Cluster"]
+    end
+
+    subgraph External ["External Services"]
+        S3["Cloudinary / S3\n(Resume Storage)"]
+    end
+
+    UI -->|HTTPS Request| Vercel
+    Vercel -->|API Calls| API
+    API -->|Validates| Auth
+    API -->|Data Query| MongoDB
+    API -->|Uploads Files| Uploads
+    Uploads -->|Save Resumes| S3
+    Server --- BackendEnv

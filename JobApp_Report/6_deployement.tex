@@ -1,0 +1,29 @@
+\chapter{SYSTEM DEPLOYMENT}
+
+System deployment marks the final transition from a development environment to a live, production-ready environment where real users can access the application. Deploying a MERN stack application involves two distinct processes: deploying the backend (Node.js/Express and MongoDB) and deploying the frontend (React.js).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{deployment_diagram.png}
+    \caption{Deployment Diagram - MERN Stack Architecture}
+    \label{fig:deployment_diagram}
+\end{figure}
+
+\section{Database Deployment}
+The database layer was deployed using MongoDB Atlas, a fully-managed cloud database service. This abstraction removed the overhead of managing local database instances, offering built-in security, automated backups, and scalable cluster configurations. A secure connection string was integrated into the backend's environment variables to facilitate communication.
+
+\section{Backend Deployment}
+The Node.js and Express.js backend was deployed onto a robust cloud hosting platform (such as Render, Heroku, or AWS EC2). The deployment process included:
+\begin{itemize}
+    \item Ensuring all sensitive configuration keys, such as the MongoDB URI and JWT Secret, were securely stored as environment variables on the hosting platform.
+    \item Configuring the Cross-Origin Resource Sharing (CORS) policies to ensure the backend only accepted API requests from the authenticated frontend domain.
+\end{itemize}
+
+\section{Frontend Deployment}
+The React.js frontend, bundled using Vite, was deployed to a high-performance content delivery network (CDN) platform like Vercel or Netlify. The process involved:
+\begin{itemize}
+    \item Running the build script (\texttt{npm run build}) to generate optimized, static HTML, CSS, and JS files.
+    \item Configuring environment variables to guarantee Axios requests point to the production API URL rather than the local development server.
+\end{itemize}
+
+Upon successful deployment of both layers, end-to-end functionality was verified in the production environment to ensure routing, asset loading, and API integrations operated smoothly under real-world network conditions.

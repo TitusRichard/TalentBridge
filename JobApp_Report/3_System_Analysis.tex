@@ -1,0 +1,114 @@
+\chapter{SYSTEM ANALYSIS}
+ 
+ \section{Module Description}
+ The "Job Application Portal" is divided into multiple functional modules, each playing a key role in ensuring secure access, streamlined job searching, and an engaging user experience. The main modules include:
+ \begin{itemize}
+    \item \textbf{Authentication \& Authorization Module:} This module is responsible for handling user authentication and role-based access control. It processes user registrations, securely hashes passwords, and verifies credentials upon login using JSON Web Tokens (JWT). The module ensures that specific interface pages and API endpoints are restricted based on the user's role: Admin, Recruiter, or User.
+    \item \textbf{Recruiter Module:} The Recruiter module provides tools for companies to manage their hiring process. Recruiters can register their companies, create detailed profiles, and post job vacancies. This module allows recruiters to edit job details, review submitted applications, and update the application status (e.g., Pending, Shortlisted, Rejected) for individual candidates.
+    \item \textbf{User (Job Seeker) Module:} The User module empowers job seekers to build professional profiles and upload their resumes. Users can browse through available job postings, filter jobs based on criteria like location or category, and apply for positions directly through the platform. It also allows them to track the status of their submitted applications.
+    \item \textbf{Admin Module:} The Admin module offers an overarching view and management capabilities over the entire platform. Administrators can manage all registered users (both recruiters and job seekers), monitor platform activity, and remove inappropriate content or users to maintain the integrity of the system.
+    \item \textbf{Job Search \& Filtering Module:} This module ensures job seekers can find relevant positions quickly. It interacts with the database to serve active job listings, supporting sorting and searching features, allowing candidates to find jobs that align with their skills and locations.
+    \item \textbf{Real-Time Communication Module (Optional):} To enhance the user experience, features utilizing technologies like Socket.io can provide real-time updates and notifications. For instance, notifying a user when a recruiter updates their application status.
+\end{itemize}
+
+\section{Business Rules}
+Business rules are specific guidelines, conditions, or constraints that govern the operations of a business or system.\\\\
+\textbf{User Management}
+\begin{itemize}
+    \item Each user must register with a unique email address to ensure accountability.
+    \item User passwords must be securely hashed before being stored in the database.
+    \item Users are categorized into three distinct roles: Admin, Recruiter, and User. Access to features is strictly governed by the assigned role.
+\end{itemize}
+\textbf{Job Posting and Application Mechanics}
+\begin{itemize}
+    \item Only authenticated Recruiters can create, edit, or delete job postings associated with their company profile.
+    \item Job postings must contain comprehensive details, including job title, description, location, required skills, and salary expectations.
+    \item Only authenticated Users (job seekers) can submit applications to listed jobs. Admin and Recruiters cannot apply for jobs on behalf of others.
+    \item Users are required to have an updated profile and an uploaded resume (e.g., PDF format) before submitting an application.
+\end{itemize}
+\textbf{Application Tracking}
+\begin{itemize}
+    \item Upon application submission, the system initially marks the application status as 'Pending'.
+    \item Recruiters can update the status of applications (e.g., 'Accepted', 'Rejected') related to their job postings only.
+    \item Users can view the real-time status of their submitted applications in their personal dashboard.
+\end{itemize}
+
+\newpage
+\section{Analysis of Architecture}
+{\large \textbf{MERN Stack Architecture}}\\\\
+The Job Application Portal is built upon the robust MERN (MongoDB, Express.js, React.js, Node.js) technology stack, ensuring a responsive, scalable, and dynamic web experience.\\\\
+\begin{enumerate}
+    \item \textbf{MongoDB (Database Layer):}
+    \begin{itemize}
+        \item MongoDB, a NoSQL database, stores all application data in flexible, JSON-like documents.
+        \item Mongoose is used as an Object Data Modeling (ODM) library to provide schema validation, ensuring data consistency for Users, Jobs, and Application documents.
+    \item \textbf{Express.js \& Node.js (Backend Layer):}
+    \begin{itemize}
+        \item Node.js provides a cross-platform runtime environment executing JavaScript code outside a browser, serving as the foundational server platform.
+        \item Express.js, a lightweight framework for Node.js, handles routing, API endpoints, and middleware integration efficiently.
+        \item Secure authentication endpoints manage JWT token generation and validation.
+    \end{itemize}
+    \item \textbf{React.js (Frontend Layer):}
+    \begin{itemize}
+        \item React.js powers the client-side interface, offering a Component-Based Architecture that promotes code reusability and manageable state.
+        \item Redux Toolkit provides centralized state management for the entire application, maintaining consistent data flow across the Admin, Recruiter, and User dashboards.
+        \item Tailwind CSS ensures a responsive, device-agnostic design, optimizing the user experience on both desktop and mobile platforms.
+    \end{itemize}
+\end{enumerate}
+
+ \section{Feasibility Analysis}
+ 
+ \subsection{Technical Feasibility}
+ Technical feasibility assesses whether a project can be successfully developed and implemented using the current available technology, skills, and resources.\\\\
+ \noindent
+The selected MERN stack is highly feasible for the Job Application Portal. React.js efficiently handles dynamic UI updates required for job browsing and dashboards. Node.js with Express.js offers a non-blocking architecture capable of handling multiple API requests simultaneously. MongoDB provides excellent flexibility for storing varying user details, job descriptions, and resumes. The integration of Redux Toolkit handles complex data states effectively. Because the MERN stack uses JavaScript throughout, development is streamlined and highly cohesive.
+ 
+ \subsection{Economical Feasibility}
+ Economic feasibility evaluates whether the project is cost-effective and viable in both the short and long term.\\\\
+ \noindent
+The economic feasibility of the Job Application Portal is high. The core technologies (MongoDB, Express.js, React.js, Node.js) are open-source and free to use. Hosting costs are minimized during development by utilizing services like MongoDB Atlas (free tier) and local environments. For production deployment, scalable cloud platforms (e.g., Vercel, Render) offer affordable tiers. The primary investment involves development time. Because there are no costly proprietary software licenses required, the application is highly economical to build and maintain.
+ 
+ \subsection{Operational Feasibility}
+ Operational feasibility evaluates whether the project aligns with operational requirements and whether it can be smoothly integrated into existing processes.\\\\
+ \noindent
+The operational feasibility evaluates how effectively the system can handle key processes like job parsing, candidate sorting, and real-time updates. The platform features an intuitive interface that streamlines the process for both recruiters adding jobs and users submitting resumes. The role-based access control (Admin, Recruiter, User) ensures that operations are secure and structured correctly. Immediate feedback loops, such as application tracking status updates, simplify human operations. Thus, the system is highly feasible operationally as a modern recruitment solution.
+
+ \section{System Environment}
+ 
+ \subsection{Software Environment}
+ \textbf{Frontend:}
+ React.js (v19+), Vite, Tailwind CSS, Redux Toolkit, React Router DOM, Axios.\\\\
+ \textbf{Backend:}
+ Node.js, Express.js (v5+), JSON Web Tokens (JWT), Multer (for file uploads), Socket.io (for real-time capabilities).\\\\
+ \textbf{Database:}
+ MongoDB, Mongoose.\\\\
+ \textbf{Tools \& IDE:}
+ Visual Studio Code, Git, GitHub/GitLab, Postman (API Testing).
+ 
+ \subsection{Hardware Environment (Recommended Minimum)}
+ \textbf{Processor (CPU):} i5 8th Gen or equivalent\\\\
+ \textbf{Memory (RAM):} 8 GB\\\\
+ \textbf{Storage:} 256 GB SSD\\\\
+ \textbf{Operating System:} Windows 10/11, macOS, Linux
+ \newpage
+ 
+ \section{Actors and roles}
+ The system involves three primary actors: Admin, Recruiter, and User.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{2.5cm}|p{8cm}|p{4cm}|}
+        \hline
+        \textbf{Actor} & \textbf{Role Description} & \textbf{Key Responsibilities} \\
+        \hline
+        \textbf{Admin} & System governance and monitoring of the entire platform. & Manage users, remove non-compliant content. \\
+        \hline
+        \textbf{Recruiter} & Company representative managing the hiring process. & Create company profile, post jobs, update application status. \\
+        \hline
+        \textbf{User (Job Seeker)} & Individual looking for employment via the platform. & Build profile, upload resume, search and apply for jobs. \\
+        \hline
+    \end{tabular}
+    \caption{System Actors and their Roles}
+    \label{tab:actors_roles}
+\end{table}

@@ -1,0 +1,61 @@
+classDiagram
+    class User {
+        +String userId
+        +String name
+        +String email
+        +String passwordHash
+        +String role
+        +Date createdAt
+        +login()
+        +logout()
+        +updateProfile()
+    }
+
+    class JobSeeker {
+        +String resumeUrl
+        +String[] skills
+        +searchJobs()
+        +applyForJob(Job)
+        +trackApplicationStatus()
+    }
+
+    class Recruiter {
+        +String companyName
+        +String companyDescription
+        +postJob(Job)
+        +editJob(Job)
+        +reviewApplications()
+        +updateApplicationStatus()
+    }
+
+    class Admin {
+        +manageUsers()
+        +removeContent()
+    }
+
+    class Job {
+        +String jobId
+        +String title
+        +String description
+        +String location
+        +String salary
+        +String[] requiredSkills
+        +Date postedAt
+        +getJobDetails()
+    }
+
+    class Application {
+        +String applicationId
+        +String status
+        +Date appliedAt
+        +String resumeSnapshotUrl
+        +getStatus()
+    }
+
+    User <|-- JobSeeker
+    User <|-- Recruiter
+    User <|-- Admin
+
+    Recruiter "1" -- "*" Job : posts >
+    JobSeeker "1" -- "*" Application : submits >
+    Job "1" -- "*" Application : receives >
